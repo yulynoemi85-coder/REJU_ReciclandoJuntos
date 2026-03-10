@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReJu - Reciclando Juntos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap');
+        
+        :root {
+            --primary: #2E7D32;
+            --primary-light: #4CAF50;
+            --primary-dark: #1B5E20;
+            --secondary: #FF9800;
+            --accent: #2196F3;
+            --background: #F5F5F5;
+            --surface: #FFFFFF;
+            --text: #212121;
+            --text-light: #757575;
+            --success: #388E3C;
+            --warning: #FFA000;
+            --error: #D32F2F;
+            --gold: #C5A028;
+            --whatsapp: #25D366;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+        
+        /* Header Principal con Logo Elegante */
+        .main-header {
+            background: linear-gradient(135deg, #1B5E20, #0D3C0F);
+            color: white;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            border-bottom: 3px solid var(--gold);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-elegante {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            line-height: 1;
+        }
+        
+        .logo-reju {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #FFFFFF, #E0E0E0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        
+        .logo-reju::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+        
+        .logo-reciclando {
+            font-size: 0.8rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #E0E0E0;
+            margin-top: 5px;
+        }
+        
+        .logo-sostenibilidad {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 3px;
+        }
+        
+        .logo-sostenibilidad i {
+            color: var(--gold);
+            font-size: 0.7rem;
+        }
+        
+        .logo-sostenibilidad span {
+            font-size: 0.65rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #B0B0B0;
+            text-transform: uppercase;
+        }
+        
+        .location-section {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            background: rgba(255,255,255,0.08);
+            padding: 6px 12px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        .location-section i {
+            color: var(--gold);
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .header-actions button {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+        
+        .header-actions button:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+        
+        /* Dashboard Header */
+        .dashboard-header {
+            background: var(--surface);
+            margin: 20px;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        
+        .welcome-message {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .user-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            border: 3px solid var(--gold);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .user-info h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary-dark);
+        }
+        
+        .user-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Status Toggle para Reciclador */
+        .status-toggle {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .status-toggle span {
+            font-weight: 600;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 24px;
+            width: 24px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--success);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+        
+        .status-text {
+            font-weight: 600;
+            color: var(--success);
+        }
+        
+        .status-text.disabled {
+            color: var(--error);
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.02);
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        /* Secciones */
+        .section {
+            background-color: var(--surface);
+            margin: 20px;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid rgba(46, 125, 50, 0.1);
+            padding-bottom: 10px;
+        }
+        
+        .section-title i {
+            font-size: 1.3rem;
+            color: var(--gold);
+        }
+        
+        /* Materiales Grid */
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .material-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9f5e9);
+            border-radius: 15px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .material-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        
+        .material-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        
+        .material-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--primary-dark);
+        }
+        
+        /* Listas */
+        .requests-list, .recyclers-list, .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .request-card, .recycler-card, .history-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 18px;
+            border-left: 4px solid var(--gold);
+            transition: transform 0.3s;
+        }
+        
+        .request-card:hover {
+            transform: translateX(5px);
+        }
+        
+        .request-header, .recycler-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .request-icon {
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+        
+        .request-title {
+            font-weight: 600;
+            flex: 1;
+            font-size: 1rem;
+        }
+        
+        .request-distance {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        
+        .request-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 12px 0;
+            font-size: 0.9rem;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-light);
+        }
+        
+        .detail-item i {
+            width: 18px;
+            color: var(--gold);
+        }
+        
+        .accept-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .accept-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+        }
+        
+        .accept-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .whatsapp-btn {
+            background: var(--whatsapp);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            margin-top: 8px;
+            text-decoration: none;
+        }
+        
+        .whatsapp-btn:hover {
+            background: #20b859;
+            transform: translateY(-2px);
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-pendiente {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-aceptado {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-en_camino {
+            background: #cce5ff;
+            color: #004085;
+        }
+        
+        .status-completado {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 25px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s ease-out;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 20px;
+            border-radius: 25px 25px 0 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .modal-header i {
+            font-size: 1.8rem;
+            color: var(--gold);
+        }
+        
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .modal-body {
+            padding: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(197, 160, 40, 0.1);
+        }
+        
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 5px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            accent-color: var(--gold);
+        }
+        
+        .photo-upload {
+            border: 2px dashed var(--gold);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            background: #fafafa;
+        }
+        
+        .photo-upload:hover {
+            background-color: rgba(197, 160, 40, 0.05);
+        }
+        
+        .photo-upload i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+        
+        .action-buttons button {
+            flex: 1;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        
+        .cancel-btn {
+            background-color: #f0f0f0;
+            color: var(--text);
+        }
+        
+        .cancel-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .confirm-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        
+        .confirm-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+        }
+        
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+            z-index: 100;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            color: var(--text-light);
+            flex: 1;
+            padding: 8px;
+            font-size: 0.75rem;
+            transition: all 0.3s;
+            border-radius: 12px;
+        }
+        
+        .nav-item.active {
+            color: var(--primary);
+            background: rgba(46, 125, 50, 0.05);
+        }
+        
+        .nav-icon {
+            font-size: 1.3rem;
+        }
+        
+        /* Toast */
+        #toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .toast {
+            background: white;
+            padding: 14px 18px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 320px;
+            border-left: 4px solid;
+            transform: translateX(100%);
+            opacity: 0;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .toast.success { border-left-color: #4CAF50; }
+        .toast.info { border-left-color: #2196F3; }
+        .toast.warning { border-left-color: #FF9800; }
+        
+        .toast i.success { color: #4CAF50; }
+        .toast i.info { color: #2196F3; }
+        .toast i.warning { color: #FF9800; }
+        
+        /* Link de registro */
+        .register-links {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .register-links a {
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .register-links a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive */
+        @media (max-width: 480px) {
+            .materials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .logo-reju {
+                font-size: 2rem;
+            }
+            
+            .section, .dashboard-header {
+                margin: 15px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Principal con Logo Elegante Original -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <div class="logo-elegante">
+                    <div class="logo-reju">ReJu</div>
+                    <div class="logo-reciclando">RECICLANDO JUNTOS</div>
+                    <div class="logo-sostenibilidad">
+                        <i class="fas fa-leaf"></i>
+                        <span>Reciclaje y sostenibilidad</span>
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="profile-btn" title="Perfil"><i class="fas fa-user"></i></button>
+                <button id="notifications-btn" title="Notificaciones"><i class="fas fa-bell"></i></button>
+                <button id="menu-btn" title="Menú"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <div class="location-section" style="margin-top:10px;">
+            <i class="fas fa-map-marker-alt"></i>
+            <span id="current-location">Lambayeque, Perú</span>
+        </div>
+    </header>
+
+    <!-- Dashboard que cambia según el rol -->
+    <div id="dashboard-container"></div>
+
+    <!-- Contenido Principal que cambia según el rol -->
+    <main id="main-content"></main>
+
+    <!-- Modal de Login -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-lock"></i>
+                <div class="modal-title">Iniciar Sesión</div>
+            </div>
+            <div class="modal-body">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label>Usuario</label>
+                        <input type="text" id="login-username" placeholder="Ej: SILVA" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="password" id="login-password" placeholder="••••••" required>
+                    </div>
+                    <div class="action-buttons">
+                        <button type="button" class="cancel-btn" id="close-login">Cancelar</button>
+                        <button type="submit" class="confirm-btn">Ingresar</button>
+                    </div>
+                </form>
+                <div class="register-links">
+                    <a id="show-register-usuario">¿Eres usuario? Regístrate aquí</a>
+                    <a id="show-register-reciclador">¿Eres reciclador? Regístrate aquí</a>
+                </div>
+                <p style="text-align:center; margin-top:10px; font-size:0.8rem; color:var(--text-light);">
+                    Usuarios: SILVA/123456, CARLOS/123456, DEMO/123, JOSE/123456<br>
+                    Recicladores: MARIA/123456, JUANA/123456, YULY/123456
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Registro de Usuario -->
+    <div class="modal" id="register-usuario-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-user-plus"></i>
+                <div class="modal-title">Registro de Usuario</div>
+            </div>
+            <div class="modal-body">
+                <form id="register-usuario-form">
+                    <div class="form-group">
+                        <label>Nombres y Apellidos</label>
+                        <input type="text" id="reg-usuario-nombre" placeholder="Ej: Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label>DNI</label>
+                        <input type="text" id="reg-usuario-dni" maxlength="8" placeholder="8 dígitos" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Celular</label>
+                        <input type="tel" id="reg-usuario-celular" placeholder="Ej: 902662035" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Dirección</label>
+                        <input type="text" id="reg-usuario-direccion" placeholder="Ej: Av. Principal 123, Ferreñafe" required>
+                    </div>
+                    <p style="font-size:0.85rem; color:var(--text-light);">Tu usuario se generará automáticamente (ej: JUAN) y tu contraseña será "123456".</p>
+                    <div class="action-buttons">
+                        <button type="button" class="cancel-btn" id="close-register-usuario">Cancelar</button>
+                        <button type="submit" class="confirm-btn">Registrarse</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Registro de Reciclador -->
+    <div class="modal" id="register-reciclador-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-recycle"></i>
+                <div class="modal-title">Registro de Reciclador</div>
+            </div>
+            <div class="modal-body">
+                <form id="register-reciclador-form">
+                    <div class="form-group">
+                        <label>Nombres y Apellidos</label>
+                        <input type="text" id="reg-reciclador-nombre" placeholder="Ej: María López" required>
+                    </div>
+                    <div class="form-group">
+                        <label>DNI</label>
+                        <input type="text" id="reg-reciclador-dni" maxlength="8" placeholder="8 dígitos" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Celular</label>
+                        <input type="tel" id="reg-reciclador-celular" placeholder="Ej: 959039640" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Dirección (Zona de trabajo)</label>
+                        <input type="text" id="reg-reciclador-direccion" placeholder="Ej: Ferreñafe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Materiales que recoges (selecciona al menos uno)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item"><input type="checkbox" value="Plástico"> Plástico</div>
+                            <div class="checkbox-item"><input type="checkbox" value="Papel/Cartón"> Papel/Cartón</div>
+                            <div class="checkbox-item"><input type="checkbox" value="Vidrio"> Vidrio</div>
+                            <div class="checkbox-item"><input type="checkbox" value="Metales"> Metales</div>
+                            <div class="checkbox-item"><input type="checkbox" value="Electrónicos"> Electrónicos</div>
+                            <div class="checkbox-item"><input type="checkbox" value="Orgánico"> Orgánico</div>
+                        </div>
+                    </div>
+                    <p style="font-size:0.85rem; color:var(--text-light);">Tu usuario se generará automáticamente (ej: MARIA) y tu contraseña será "123456".</p>
+                    <div class="action-buttons">
+                        <button type="button" class="cancel-btn" id="close-register-reciclador">Cancelar</button>
+                        <button type="submit" class="confirm-btn">Registrarse</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para solicitar recojo -->
+    <div class="modal" id="pickup-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-recycle"></i>
+                <div class="modal-title">Solicitar recojo</div>
+            </div>
+            <div class="modal-body">
+                <form id="pickup-form">
+                    <div class="form-group">
+                        <label>Tipo de material</label>
+                        <select id="material-type">
+                            <option value="Plástico">🧴 Plástico</option>
+                            <option value="Papel/Cartón">📦 Papel/Cartón</option>
+                            <option value="Vidrio">🍾 Vidrio</option>
+                            <option value="Metales">🔩 Metales</option>
+                            <option value="Electrónicos">🔋 Electrónicos</option>
+                            <option value="Orgánico">🥬 Orgánico</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Cantidad (kg)</label>
+                        <div class="quantity-input" style="display:flex; gap:10px;">
+                            <button type="button" class="quantity-btn" id="decrease-btn" style="width:45px; height:45px; border-radius:12px; border:2px solid var(--gold); background:white; color:var(--gold); font-size:1.2rem; cursor:pointer;">-</button>
+                            <div class="quantity-value" id="quantity-value" style="flex:1; text-align:center; font-size:1.3rem; font-weight:600; color:var(--primary-dark);">5</div>
+                            <button type="button" class="quantity-btn" id="increase-btn" style="width:45px; height:45px; border-radius:12px; border:2px solid var(--gold); background:white; color:var(--gold); font-size:1.2rem; cursor:pointer;">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Dirección</label>
+                        <input type="text" id="pickup-address" value="Av. Principal 123 - Ferreñafe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Horario preferido</label>
+                        <select id="pickup-time">
+                            <option value="Mañana">Mañana (8:00 - 12:00)</option>
+                            <option value="Tarde" selected>Tarde (14:00 - 18:00)</option>
+                            <option value="Noche">Noche (18:00 - 20:00)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button type="button" class="cancel-btn" id="cancel-pickup">Cancelar</button>
+                        <button type="submit" class="confirm-btn">Solicitar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" id="nav-home">
+            <div class="nav-icon">🏠</div>
+            <div class="nav-label">Inicio</div>
+        </a>
+        <a href="#" class="nav-item" id="nav-requests">
+            <div class="nav-icon">📋</div>
+            <div class="nav-label">Solicitudes</div>
+        </a>
+        <a href="#" class="nav-item" id="nav-history">
+            <div class="nav-icon">📅</div>
+            <div class="nav-label">Historial</div>
+        </a>
+        <a href="#" class="nav-item" id="nav-profile">
+            <div class="nav-icon">👤</div>
+            <div class="nav-label">Perfil</div>
+        </a>
+    </nav>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script>
+        // ==================== BASE DE DATOS SIMULADA CON USUARIOS REALES ====================
+        let DB = {
+            usuarios: [
+                { 
+                    id: 1, 
+                    nombre: "Isabel Silva", 
+                    dni: "12345678",
+                    telefono: "902662035", 
+                    direccion: "Ferreñafe, Lambayeque",
+                    usuario: "SILVA", 
+                    clave: "123456",
+                    tipo: "usuario"
+                },
+                { 
+                    id: 4, 
+                    nombre: "Carlos Bajonero", 
+                    dni: "87654321",
+                    telefono: "929754244", 
+                    direccion: "Chiclayo, Lambayeque",
+                    usuario: "CARLOS", 
+                    clave: "123456",
+                    tipo: "usuario"
+                },
+                { 
+                    id: 5, 
+                    nombre: "DEMOSTRACION", 
+                    dni: "11223344",
+                    telefono: "950488334", 
+                    direccion: "Lambayeque, Lambayeque",
+                    usuario: "DEMO", 
+                    clave: "123",
+                    tipo: "usuario"
+                },
+                { 
+                    id: 6, 
+                    nombre: "Jose Millones", 
+                    dni: "55667788",
+                    telefono: "903230622", 
+                    direccion: "Ferreñafe, Lambayeque",
+                    usuario: "JOSE", 
+                    clave: "123456",
+                    tipo: "usuario"
+                }
+            ],
+            recicladores: [
+                { 
+                    id: 1, 
+                    nombre: "María López", 
+                    dni: "12345678", 
+                    telefono: "959039640", 
+                    direccion: "Ferreñafe",
+                    usuario: "MARIA",
+                    clave: "123456",
+                    materiales: ["Plástico", "Vidrio", "Metales"],
+                    zona: "Ferreñafe",
+                    foto: null,
+                    calificacion: 4.8,
+                    estado: "online",
+                    disponible: true
+                },
+                { 
+                    id: 2, 
+                    nombre: "Juana Ramírez", 
+                    dni: "87654321", 
+                    telefono: "902662035", 
+                    direccion: "Chiclayo",
+                    usuario: "JUANA",
+                    clave: "123456",
+                    materiales: ["Papel/Cartón", "Electrónicos"],
+                    zona: "Chiclayo",
+                    foto: null,
+                    calificacion: 4.9,
+                    estado: "online",
+                    disponible: true
+                },
+                { 
+                    id: 3, 
+                    nombre: "Yuly Ynoñan", 
+                    dni: "11223344", 
+                    telefono: "950488334", 
+                    direccion: "Lambayeque",
+                    usuario: "YULY",
+                    clave: "123456",
+                    materiales: ["Orgánico", "Plástico"],
+                    zona: "Lambayeque",
+                    foto: null,
+                    calificacion: 4.7,
+                    estado: "online",
+                    disponible: true
+                }
+            ],
+            solicitudes: [
+                {
+                    id: 1,
+                    usuario_id: 1,
+                    usuario_nombre: "Isabel Silva",
+                    material: "Plástico",
+                    cantidad: "5 kg",
+                    direccion: "Av. Principal 123 - Ferreñafe",
+                    horario: "Tarde",
+                    estado: "pendiente",
+                    fecha: "2024-03-15",
+                    reciclador_id: null
+                },
+                {
+                    id: 2,
+                    usuario_id: 1,
+                    usuario_nombre: "Isabel Silva",
+                    material: "Papel/Cartón",
+                    cantidad: "8 kg",
+                    direccion: "Av. Principal 123 - Ferreñafe",
+                    horario: "Mañana",
+                    estado: "aceptado",
+                    fecha: "2024-03-14",
+                    reciclador_id: 1,
+                    reciclador_nombre: "María López"
+                }
+            ]
+        };
+
+        // ==================== ESTADO GLOBAL ====================
+        let currentUser = null; // { id, nombre, tipo }
+        let currentRecycler = null;
+        let nextId = {
+            usuario: 7,
+            reciclador: 4,
+            solicitud: 3
+        };
+
+        // ==================== INICIALIZACIÓN ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mostrar modal de login al inicio
+            openLoginModal();
+            setupEventListeners();
+            updateLocation();
+        });
+
+        // ==================== CONFIGURAR EVENTOS ====================
+        function setupEventListeners() {
+            // Header - Perfil abre login si no hay sesión, o perfil si ya hay
+            document.getElementById('profile-btn').addEventListener('click', function() {
+                if (currentUser) {
+                    showProfile();
+                } else {
+                    openLoginModal();
+                }
+            });
+            
+            document.getElementById('notifications-btn').addEventListener('click', function() {
+                showToast('No tienes notificaciones nuevas', 'info');
+            });
+            
+            document.getElementById('menu-btn').addEventListener('click', function() {
+                showToast('Menú principal', 'info');
+            });
+            
+            // Navegación
+            document.getElementById('nav-home').addEventListener('click', function(e) {
+                e.preventDefault();
+                setActiveNav(this);
+                if (currentUser) {
+                    updateUI();
+                } else {
+                    openLoginModal();
+                }
+            });
+            
+            document.getElementById('nav-requests').addEventListener('click', function(e) {
+                e.preventDefault();
+                setActiveNav(this);
+                if (!currentUser) {
+                    openLoginModal();
+                    return;
+                }
+                if (currentUser.tipo === 'usuario') {
+                    showUserRequests();
+                } else {
+                    showRecyclerRequests();
+                }
+            });
+            
+            document.getElementById('nav-history').addEventListener('click', function(e) {
+                e.preventDefault();
+                setActiveNav(this);
+                if (!currentUser) {
+                    openLoginModal();
+                    return;
+                }
+                showHistory();
+            });
+            
+            document.getElementById('nav-profile').addEventListener('click', function(e) {
+                e.preventDefault();
+                setActiveNav(this);
+                if (currentUser) {
+                    showProfile();
+                } else {
+                    openLoginModal();
+                }
+            });
+            
+            // Login modal
+            document.getElementById('close-login').addEventListener('click', closeLoginModal);
+            document.getElementById('login-modal').addEventListener('click', function(e) {
+                if (e.target === this) closeLoginModal();
+            });
+            
+            document.getElementById('login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                doLogin();
+            });
+
+            // Registro usuario
+            document.getElementById('show-register-usuario').addEventListener('click', function() {
+                closeLoginModal();
+                openRegisterUsuarioModal();
+            });
+
+            document.getElementById('close-register-usuario').addEventListener('click', closeRegisterUsuarioModal);
+            document.getElementById('register-usuario-modal').addEventListener('click', function(e) {
+                if (e.target === this) closeRegisterUsuarioModal();
+            });
+
+            document.getElementById('register-usuario-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                registerUsuario();
+            });
+
+            // Registro reciclador
+            document.getElementById('show-register-reciclador').addEventListener('click', function() {
+                closeLoginModal();
+                openRegisterRecicladorModal();
+            });
+
+            document.getElementById('close-register-reciclador').addEventListener('click', closeRegisterRecicladorModal);
+            document.getElementById('register-reciclador-modal').addEventListener('click', function(e) {
+                if (e.target === this) closeRegisterRecicladorModal();
+            });
+
+            document.getElementById('register-reciclador-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                registerReciclador();
+            });
+            
+            // Modal de pickup
+            document.getElementById('cancel-pickup').addEventListener('click', closePickupModal);
+            document.getElementById('pickup-modal').addEventListener('click', function(e) {
+                if (e.target === this) closePickupModal();
+            });
+            
+            // Quantity buttons
+            document.getElementById('increase-btn').addEventListener('click', function() {
+                let val = parseInt(document.getElementById('quantity-value').textContent);
+                document.getElementById('quantity-value').textContent = val + 1;
+            });
+            
+            document.getElementById('decrease-btn').addEventListener('click', function() {
+                let val = parseInt(document.getElementById('quantity-value').textContent);
+                if (val > 1) document.getElementById('quantity-value').textContent = val - 1;
+            });
+            
+            // Pickup form
+            document.getElementById('pickup-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitPickupRequest();
+            });
+        }
+
+        // ==================== FUNCIONES DE LOGIN ====================
+        function openLoginModal() {
+            document.getElementById('login-modal').style.display = 'flex';
+        }
+        
+        function closeLoginModal() {
+            document.getElementById('login-modal').style.display = 'none';
+        }
+        
+        function doLogin() {
+            const username = document.getElementById('login-username').value.trim().toUpperCase();
+            const password = document.getElementById('login-password').value;
+            
+            // Buscar en usuarios
+            const user = DB.usuarios.find(u => u.usuario === username && u.clave === password);
+            if (user) {
+                currentUser = {
+                    id: user.id,
+                    nombre: user.nombre,
+                    tipo: 'usuario'
+                };
+                currentRecycler = null;
+                showToast(`Bienvenido ${user.nombre}`, 'success');
+                closeLoginModal();
+                updateUI();
+                return;
+            }
+            
+            // Buscar en recicladores
+            const recycler = DB.recicladores.find(r => r.usuario === username && r.clave === password);
+            if (recycler) {
+                currentUser = {
+                    id: recycler.id,
+                    nombre: recycler.nombre,
+                    tipo: 'reciclador'
+                };
+                currentRecycler = recycler;
+                showToast(`Bienvenido ${recycler.nombre}`, 'success');
+                closeLoginModal();
+                updateUI();
+                return;
+            }
+            
+            showToast('Usuario o contraseña incorrectos', 'warning');
+        }
+
+        // ==================== FUNCIONES DE REGISTRO DE USUARIO ====================
+        function openRegisterUsuarioModal() {
+            document.getElementById('register-usuario-modal').style.display = 'flex';
+        }
+
+        function closeRegisterUsuarioModal() {
+            document.getElementById('register-usuario-modal').style.display = 'none';
+        }
+
+        function registerUsuario() {
+            const nombre = document.getElementById('reg-usuario-nombre').value.trim();
+            const dni = document.getElementById('reg-usuario-dni').value.trim();
+            const celular = document.getElementById('reg-usuario-celular').value.trim();
+            const direccion = document.getElementById('reg-usuario-direccion').value.trim();
+
+            if (!nombre || !dni || !celular || !direccion) {
+                showToast('Todos los campos son obligatorios', 'warning');
+                return;
+            }
+            if (dni.length !== 8) {
+                showToast('DNI debe tener 8 dígitos', 'warning');
+                return;
+            }
+
+            // Generar usuario: primera palabra del nombre en mayúsculas, sin espacios
+            let usuario = nombre.split(' ')[0].toUpperCase();
+            // Verificar si ya existe, si sí, agregar un número
+            let exists = DB.usuarios.some(u => u.usuario === usuario) || DB.recicladores.some(r => r.usuario === usuario);
+            let counter = 1;
+            let baseUsuario = usuario;
+            while (exists) {
+                usuario = baseUsuario + counter;
+                exists = DB.usuarios.some(u => u.usuario === usuario) || DB.recicladores.some(r => r.usuario === usuario);
+                counter++;
+            }
+
+            const nuevoUsuario = {
+                id: nextId.usuario++,
+                nombre: nombre,
+                dni: dni,
+                telefono: celular,
+                direccion: direccion,
+                usuario: usuario,
+                clave: "123456",
+                tipo: "usuario"
+            };
+
+            DB.usuarios.push(nuevoUsuario);
+            showToast(`Usuario registrado. Tu usuario: ${usuario}, clave: 123456`, 'success');
+            closeRegisterUsuarioModal();
+            openLoginModal();
+        }
+
+        // ==================== FUNCIONES DE REGISTRO DE RECICLADOR ====================
+        function openRegisterRecicladorModal() {
+            document.getElementById('register-reciclador-modal').style.display = 'flex';
+        }
+
+        function closeRegisterRecicladorModal() {
+            document.getElementById('register-reciclador-modal').style.display = 'none';
+        }
+
+        function registerReciclador() {
+            const nombre = document.getElementById('reg-reciclador-nombre').value.trim();
+            const dni = document.getElementById('reg-reciclador-dni').value.trim();
+            const celular = document.getElementById('reg-reciclador-celular').value.trim();
+            const direccion = document.getElementById('reg-reciclador-direccion').value.trim();
+
+            if (!nombre || !dni || !celular || !direccion) {
+                showToast('Todos los campos son obligatorios', 'warning');
+                return;
+            }
+            if (dni.length !== 8) {
+                showToast('DNI debe tener 8 dígitos', 'warning');
+                return;
+            }
+
+            // Obtener materiales seleccionados
+            const materiales = [];
+            document.querySelectorAll('#register-reciclador-form input[type="checkbox"]:checked').forEach(cb => {
+                materiales.push(cb.value);
+            });
+            if (materiales.length === 0) {
+                showToast('Selecciona al menos un material', 'warning');
+                return;
+            }
+
+            // Generar usuario: primera palabra del nombre en mayúsculas
+            let usuario = nombre.split(' ')[0].toUpperCase();
+            let exists = DB.recicladores.some(r => r.usuario === usuario) || DB.usuarios.some(u => u.usuario === usuario);
+            let counter = 1;
+            let baseUsuario = usuario;
+            while (exists) {
+                usuario = baseUsuario + counter;
+                exists = DB.recicladores.some(r => r.usuario === usuario) || DB.usuarios.some(u => u.usuario === usuario);
+                counter++;
+            }
+
+            const nuevoReciclador = {
+                id: nextId.reciclador++,
+                nombre: nombre,
+                dni: dni,
+                telefono: celular,
+                direccion: direccion,
+                usuario: usuario,
+                clave: "123456",
+                materiales: materiales,
+                zona: direccion, // usamos la dirección como zona por simplicidad
+                foto: null,
+                calificacion: 5.0,
+                estado: "online",
+                disponible: true
+            };
+
+            DB.recicladores.push(nuevoReciclador);
+            showToast(`Reciclador registrado. Tu usuario: ${usuario}, clave: 123456`, 'success');
+            closeRegisterRecicladorModal();
+            openLoginModal();
+        }
+
+        // ==================== ACTUALIZAR UI ====================
+        function updateUI() {
+            if (!currentUser) return;
+            updateDashboard();
+            updateMainContent();
+        }
+
+        function updateDashboard() {
+            const dashboard = document.getElementById('dashboard-container');
+            
+            if (currentUser.tipo === 'usuario') {
+                const userSolicitudes = DB.solicitudes.filter(s => s.usuario_id === currentUser.id);
+                const totalKilos = userSolicitudes.reduce((acc, s) => acc + parseInt(s.cantidad), 0);
+                const puntos = totalKilos * 10;
+                
+                dashboard.innerHTML = `
+                    <div class="dashboard-header">
+                        <div class="welcome-message">
+                            <div class="user-avatar">👤</div>
+                            <div class="user-info">
+                                <h3>${currentUser.nombre}</h3>
+                                <p><i class="fas fa-map-marker-alt" style="color: var(--gold);"></i> ${getUserDireccion(currentUser.id)}</p>
+                                <p><i class="fas fa-tag" style="color: var(--gold);"></i> Usuario</p>
+                            </div>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-value">${totalKilos} kg</div>
+                                <div class="stat-label">Reciclados</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">${puntos} pts</div>
+                                <div class="stat-label">Puntos</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">${userSolicitudes.length}</div>
+                                <div class="stat-label">Solicitudes</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">${userSolicitudes.filter(s => s.estado === 'completado').length}</div>
+                                <div class="stat-label">Completados</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                const recycler = currentRecycler || DB.recicladores.find(r => r.id === currentUser.id);
+                if (!recycler) return;
+                
+                const misSolicitudes = DB.solicitudes.filter(s => s.reciclador_id === recycler.id);
+                const totalKilos = misSolicitudes.reduce((acc, s) => acc + parseInt(s.cantidad), 0);
+                
+                dashboard.innerHTML = `
+                    <div class="dashboard-header">
+                        <div class="welcome-message">
+                            <div class="user-avatar">♻️</div>
+                            <div class="user-info">
+                                <h3>${recycler.nombre}</h3>
+                                <p><i class="fas fa-star" style="color: var(--gold);"></i> ${recycler.calificacion} · ${recycler.materiales.join(', ')}</p>
+                                <p><i class="fas fa-map-marker-alt" style="color: var(--gold);"></i> ${recycler.zona}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="status-toggle">
+                            <span>Estado:</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="availability-toggle" ${recycler.disponible ? 'checked' : ''}>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="status-text ${recycler.disponible ? '' : 'disabled'}" id="status-text">
+                                ${recycler.disponible ? 'Disponible' : 'No disponible'}
+                            </span>
+                        </div>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-value">${totalKilos} kg</div>
+                                <div class="stat-label">Recolectados</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">S/ ${(totalKilos * 0.35).toFixed(2)}</div>
+                                <div class="stat-label">Ganado</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">${misSolicitudes.length}</div>
+                                <div class="stat-label">Recojos</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">${recycler.calificacion} ★</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // Evento del toggle
+                setTimeout(() => {
+                    const toggle = document.getElementById('availability-toggle');
+                    if (toggle) {
+                        toggle.addEventListener('change', function() {
+                            if (currentRecycler) {
+                                currentRecycler.disponible = this.checked;
+                                // Actualizar en DB también
+                                const recyclerInDB = DB.recicladores.find(r => r.id === currentRecycler.id);
+                                if (recyclerInDB) recyclerInDB.disponible = this.checked;
+                                showToast(`Ahora estás ${currentRecycler.disponible ? 'disponible' : 'no disponible'}`, 
+                                         currentRecycler.disponible ? 'success' : 'warning');
+                                updateUI();
+                            }
+                        });
+                    }
+                }, 100);
+            }
+        }
+
+        function getUserDireccion(userId) {
+            const user = DB.usuarios.find(u => u.id === userId);
+            return user ? user.direccion : 'Lambayeque';
+        }
+
+        function updateMainContent() {
+            const main = document.getElementById('main-content');
+            
+            if (currentUser.tipo === 'usuario') {
+                main.innerHTML = getUserContent();
+                attachUserEvents();
+            } else {
+                main.innerHTML = getRecyclerContent();
+                attachRecyclerEvents();
+            }
+        }
+
+        function getUserContent() {
+            const pendientes = DB.solicitudes.filter(s => s.usuario_id === currentUser.id && s.estado !== 'completado');
+            
+            const pendientesHTML = pendientes.map(s => `
+                <div class="request-card">
+                    <div class="request-header">
+                        <div class="request-icon">${getMaterialIcon(s.material)}</div>
+                        <div class="request-title">${s.material}</div>
+                        <span class="status-badge status-${s.estado}">${s.estado}</span>
+                    </div>
+                    <div class="request-details">
+                        <div class="detail-item"><i class="fas fa-weight-hanging"></i> ${s.cantidad}</div>
+                        <div class="detail-item"><i class="fas fa-clock"></i> ${s.horario}</div>
+                        ${s.reciclador_nombre ? `
+                        <div class="detail-item"><i class="fas fa-user"></i> Reciclador: ${s.reciclador_nombre}</div>
+                        ` : ''}
+                    </div>
+                    ${s.reciclador_nombre ? `
+                        <a href="https://wa.me/51${getRecyclerPhone(s.reciclador_id)}?text=Hola%20${s.reciclador_nombre},%20soy%20${currentUser.nombre}%20y%20tengo%20una%20solicitud%20de%20recojo%20de%20${s.material}." 
+                           target="_blank" 
+                           class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
+                        </a>
+                    ` : ''}
+                </div>
+            `).join('');
+            
+            return `
+                <!-- Materiales para solicitar -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-recycle"></i> ¿Qué quieres reciclar?</h2>
+                    <div class="materials-grid">
+                        <div class="material-card" data-material="Plástico"><div class="material-icon">🧴</div><div class="material-name">Plástico</div></div>
+                        <div class="material-card" data-material="Papel/Cartón"><div class="material-icon">📦</div><div class="material-name">Papel/Cartón</div></div>
+                        <div class="material-card" data-material="Vidrio"><div class="material-icon">🍾</div><div class="material-name">Vidrio</div></div>
+                        <div class="material-card" data-material="Metales"><div class="material-icon">🔩</div><div class="material-name">Metales</div></div>
+                        <div class="material-card" data-material="Electrónicos"><div class="material-icon">🔋</div><div class="material-name">Electrónicos</div></div>
+                        <div class="material-card" data-material="Orgánico"><div class="material-icon">🥬</div><div class="material-name">Orgánico</div></div>
+                    </div>
+                </section>
+
+                <!-- Solicitudes pendientes -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-clock"></i> Mis solicitudes pendientes</h2>
+                    <div class="requests-list">
+                        ${pendientesHTML || '<p style="text-align:center; color:var(--text-light);">No tienes solicitudes pendientes</p>'}
+                    </div>
+                </section>
+
+                <!-- Recicladores disponibles -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-users"></i> Recicladores disponibles</h2>
+                    <div class="recyclers-list">
+                        ${getAvailableRecyclersHTML()}
+                    </div>
+                </section>
+            `;
+        }
+
+        function getAvailableRecyclersHTML() {
+            const disponibles = DB.recicladores.filter(r => r.disponible);
+            return disponibles.map(r => `
+                <div class="recycler-card">
+                    <div class="recycler-header">
+                        <div class="recycler-avatar" style="background:linear-gradient(135deg, var(--accent), #1976D2); width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold; font-size:1.2rem;">${r.nombre.charAt(0)}</div>
+                        <div>
+                            <div style="font-weight:600;">${r.nombre}</div>
+                            <div style="font-size:0.8rem;"><i class="fas fa-map-marker-alt" style="color:var(--gold);"></i> ${r.zona}</div>
+                        </div>
+                        <div><i class="fas fa-star" style="color:#FFC107;"></i> ${r.calificacion}</div>
+                    </div>
+                    <div style="display:flex; gap:5px; margin:10px 0; flex-wrap:wrap;">
+                        ${r.materiales.map(m => `<span style="background:#e3f2fd; padding:5px 12px; border-radius:20px; font-size:0.75rem; font-weight:500;">${m}</span>`).join('')}
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button class="accept-btn coordinate-btn" style="flex:1; background:linear-gradient(135deg, var(--accent), #1976D2);" data-recycler-id="${r.id}">
+                            <i class="fas fa-handshake"></i> Coordinar
+                        </button>
+                        <a href="https://wa.me/51${r.telefono}?text=Hola%20${r.nombre},%20soy%20${currentUser.nombre}%20y%20necesito%20reciclar." 
+                           target="_blank" 
+                           class="whatsapp-btn" 
+                           style="flex:0.5; background:var(--whatsapp);">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            `).join('') || '<p style="text-align:center; color:var(--text-light);">No hay recicladores disponibles</p>';
+        }
+
+        function getRecyclerContent() {
+            const recycler = currentRecycler || DB.recicladores.find(r => r.id === currentUser.id);
+            if (!recycler) return '<p style="text-align:center; padding:40px;">Cargando...</p>';
+            
+            // Solicitudes cercanas (pendientes y no asignadas)
+            const cercanas = DB.solicitudes.filter(s => s.estado === 'pendiente');
+            
+            // Mis solicitudes aceptadas
+            const misAceptadas = DB.solicitudes.filter(s => s.reciclador_id === recycler.id && s.estado !== 'completado');
+            
+            const cercanasHTML = cercanas.map(s => `
+                <div class="request-card">
+                    <div class="request-header">
+                        <div class="request-icon">${getMaterialIcon(s.material)}</div>
+                        <div class="request-title">${s.material}</div>
+                        <div class="request-distance"><i class="fas fa-map-marker-alt"></i> ${s.direccion.split(' - ')[1] || '1.2 km'}</div>
+                    </div>
+                    <div class="request-details">
+                        <div class="detail-item"><i class="fas fa-user"></i> ${s.usuario_nombre}</div>
+                        <div class="detail-item"><i class="fas fa-weight-hanging"></i> ${s.cantidad}</div>
+                        <div class="detail-item"><i class="fas fa-clock"></i> ${s.horario}</div>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button class="accept-btn" onclick="acceptSolicitud(${s.id})" style="flex:1;" ${!recycler.disponible ? 'disabled' : ''}>
+                            <i class="fas fa-check-circle"></i> Aceptar
+                        </button>
+                        <a href="https://wa.me/51${getUserPhone(s.usuario_id)}?text=Hola%20${s.usuario_nombre},%20soy%20${recycler.nombre}%20y%20puedo%20atender%20tu%20solicitud." 
+                           target="_blank" 
+                           class="whatsapp-btn" 
+                           style="flex:0.5; background:var(--whatsapp);">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+            
+            const aceptadasHTML = misAceptadas.map(s => `
+                <div class="request-card">
+                    <div class="request-header">
+                        <div class="request-icon">${getMaterialIcon(s.material)}</div>
+                        <div class="request-title">${s.material}</div>
+                        <span class="status-badge status-${s.estado}">${s.estado}</span>
+                    </div>
+                    <div class="request-details">
+                        <div class="detail-item"><i class="fas fa-user"></i> ${s.usuario_nombre}</div>
+                        <div class="detail-item"><i class="fas fa-weight-hanging"></i> ${s.cantidad}</div>
+                    </div>
+                    <a href="https://wa.me/51${getUserPhone(s.usuario_id)}?text=Hola%20${s.usuario_nombre},%20soy%20${recycler.nombre}%20y%20voy%20en%20camino." 
+                       target="_blank" 
+                       class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
+                    </a>
+                </div>
+            `).join('');
+            
+            return `
+                <section class="section">
+                    <h2 class="section-title">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Solicitudes cercanas (${cercanas.length})
+                        ${!recycler.disponible ? '<span style="color:#D32F2F; font-size:0.8rem; margin-left:10px;">(Activa disponible para aceptar)</span>' : ''}
+                    </h2>
+                    <div class="requests-list">
+                        ${cercanasHTML || '<p style="text-align:center; color:var(--text-light);">No hay solicitudes cercanas</p>'}
+                    </div>
+                </section>
+
+                ${aceptadasHTML ? `
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-check-circle"></i> Mis recojos asignados</h2>
+                    <div class="requests-list">
+                        ${aceptadasHTML}
+                    </div>
+                </section>
+                ` : ''}
+            `;
+        }
+
+        // ==================== FUNCIONES DE USUARIO ====================
+        function attachUserEvents() {
+            document.querySelectorAll('.material-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const material = this.getAttribute('data-material');
+                    document.getElementById('material-type').value = material;
+                    openPickupModal();
+                });
+            });
+            
+            document.querySelectorAll('.coordinate-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const recyclerId = this.getAttribute('data-recycler-id');
+                    const recycler = DB.recicladores.find(r => r.id == recyclerId);
+                    if (recycler) {
+                        showToast(`Coordinando con ${recycler.nombre}...`, 'info');
+                        // Simular coordinación directa
+                        setTimeout(() => {
+                            showToast(`${recycler.nombre} ha sido notificado`, 'success');
+                        }, 1000);
+                    }
+                });
+            });
+        }
+
+        function attachRecyclerEvents() {
+            // Los eventos de aceptar se manejan con onclick global
+        }
+
+        function openPickupModal() {
+            document.getElementById('pickup-modal').style.display = 'flex';
+        }
+
+        function closePickupModal() {
+            document.getElementById('pickup-modal').style.display = 'none';
+        }
+
+        function submitPickupRequest() {
+            const material = document.getElementById('material-type').value;
+            const cantidad = document.getElementById('quantity-value').textContent + ' kg';
+            const direccion = document.getElementById('pickup-address').value;
+            const horario = document.getElementById('pickup-time').value;
+            
+            const newSolicitud = {
+                id: nextId.solicitud++,
+                usuario_id: currentUser.id,
+                usuario_nombre: currentUser.nombre,
+                material: material,
+                cantidad: cantidad,
+                direccion: direccion,
+                horario: horario,
+                estado: "pendiente",
+                fecha: new Date().toISOString().split('T')[0],
+                reciclador_id: null
+            };
+            
+            DB.solicitudes.push(newSolicitud);
+            
+            showToast('✅ Solicitud enviada. Buscando reciclador...', 'success');
+            closePickupModal();
+            
+            // Simular búsqueda de reciclador
+            setTimeout(() => {
+                const recicladoresDisponibles = DB.recicladores.filter(r => r.disponible);
+                if (recicladoresDisponibles.length > 0) {
+                    // Asignar al primer reciclador disponible
+                    const reciclador = recicladoresDisponibles[0];
+                    newSolicitud.estado = "aceptado";
+                    newSolicitud.reciclador_id = reciclador.id;
+                    newSolicitud.reciclador_nombre = reciclador.nombre;
+                    
+                    showToast(`🔔 Reciclador asignado: ${reciclador.nombre}`, 'success');
+                    updateUI();
+                }
+            }, 2000);
+        }
+
+        function showUserRequests() {
+            const main = document.getElementById('main-content');
+            const solicitudes = DB.solicitudes.filter(s => s.usuario_id === currentUser.id);
+            
+            const solicitudesHTML = solicitudes.map(s => `
+                <div class="request-card">
+                    <div class="request-header">
+                        <div class="request-icon">${getMaterialIcon(s.material)}</div>
+                        <div class="request-title">${s.material}</div>
+                        <span class="status-badge status-${s.estado}">${s.estado}</span>
+                    </div>
+                    <div class="request-details">
+                        <div class="detail-item"><i class="fas fa-calendar"></i> ${s.fecha}</div>
+                        <div class="detail-item"><i class="fas fa-weight-hanging"></i> ${s.cantidad}</div>
+                        <div class="detail-item"><i class="fas fa-clock"></i> ${s.horario}</div>
+                        ${s.reciclador_nombre ? `
+                        <div class="detail-item"><i class="fas fa-user"></i> Reciclador: ${s.reciclador_nombre}</div>
+                        ` : ''}
+                    </div>
+                    ${s.reciclador_nombre ? `
+                        <a href="https://wa.me/51${getRecyclerPhone(s.reciclador_id)}?text=Hola%20${s.reciclador_nombre},%20soy%20${currentUser.nombre}%20y%20tengo%20una%20solicitud." 
+                           target="_blank" 
+                           class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Contactar
+                        </a>
+                    ` : ''}
+                </div>
+            `).join('');
+            
+            main.innerHTML = `
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-list"></i> Mis solicitudes</h2>
+                    <div class="requests-list">
+                        ${solicitudesHTML || '<p style="text-align:center; color:var(--text-light);">No tienes solicitudes</p>'}
+                    </div>
+                </section>
+            `;
+        }
+
+        function showRecyclerRequests() {
+            updateMainContent();
+        }
+
+        function showHistory() {
+            const main = document.getElementById('main-content');
+            
+            if (currentUser.tipo === 'usuario') {
+                const completadas = DB.solicitudes.filter(s => s.usuario_id === currentUser.id && s.estado === 'completado');
+                const historyHTML = completadas.map(s => `
+                    <div class="request-card">
+                        <div class="request-header">
+                            <div class="request-icon">${getMaterialIcon(s.material)}</div>
+                            <div class="request-title">${s.material}</div>
+                            <span class="status-badge status-completado">completado</span>
+                        </div>
+                        <div class="request-details">
+                            <div class="detail-item"><i class="fas fa-calendar"></i> ${s.fecha}</div>
+                            <div class="detail-item"><i class="fas fa-weight-hanging"></i> ${s.cantidad}</div>
+                            <div class="detail-item"><i class="fas fa-user"></i> Reciclador: ${s.reciclador_nombre || 'N/A'}</div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                main.innerHTML = `
+                    <section class="section">
+                        <h2 class="section-title"><i class="fas fa-history"></i> Historial</h2>
+                        <div class="requests-list">
+                            ${historyHTML || '<p style="text-align:center; color:var(--text-light);">No hay historial</p>'}
+                        </div>
+                    </section>
+                `;
+            } else {
+                const recycler = currentRecycler || DB.recicladores.find(r => r.id === currentUser.id);
+                const completadas = DB.solicitudes.filter(s => s.reciclador_id === recycler.id && s.estado === 'completado');
+                
+                const historyHTML = completadas.map(s => `
+                    <div class="request-card">
+                        <div class="request-header">
+                            <div class="request-icon">${getMaterialIcon(s.material)}</div>
+                            <div class="request-title">${s.material}</div>
+                            <span class="status-badge status-completado">completado</span>
+                        </div>
+                        <div class="request-details">
+                            <div class="detail-item"><i class="fas fa-calendar"></i> ${s.fecha}</div>
+                            <div class="detail-item"><i class="fas fa-user"></i> ${s.usuario_nombre}</div>
+                            <div class="detail-item"><i class="fas fa-weight-hanging"></i> ${s.cantidad}</div>
+                            <div class="detail-item"><i class="fas fa-coins"></i> S/ ${(parseInt(s.cantidad) * 0.35).toFixed(2)}</div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                main.innerHTML = `
+                    <section class="section">
+                        <h2 class="section-title"><i class="fas fa-history"></i> Historial de recojos</h2>
+                        <div class="requests-list">
+                            ${historyHTML || '<p style="text-align:center; color:var(--text-light);">No hay historial</p>'}
+                        </div>
+                    </section>
+                `;
+            }
+        }
+
+        function showProfile() {
+            const main = document.getElementById('main-content');
+            
+            if (currentUser.tipo === 'usuario') {
+                const user = DB.usuarios.find(u => u.id === currentUser.id);
+                main.innerHTML = `
+                    <section class="section">
+                        <h2 class="section-title"><i class="fas fa-user"></i> Mi perfil</h2>
+                        <div style="text-align:center; margin-bottom:25px;">
+                            <div style="width:90px; height:90px; border-radius:50%; background:linear-gradient(135deg, var(--primary), var(--primary-dark)); color:white; display:flex; align-items:center; justify-content:center; font-size:2.5rem; margin:0 auto 15px; border:3px solid var(--gold);">👤</div>
+                            <h3 style="font-size:1.5rem; margin-bottom:5px;">${user.nombre}</h3>
+                            <p style="color:var(--text-light);"><i class="fas fa-map-marker-alt" style="color:var(--gold);"></i> ${user.direccion}</p>
+                        </div>
+                        <div style="background:#f8f9fa; padding:20px; border-radius:15px;">
+                            <div style="display:flex; justify-content:space-between; padding:8px 0;"><strong>DNI:</strong> ${user.dni}</div>
+                            <div style="display:flex; justify-content:space-between; padding:8px 0; border-top:1px solid #e0e0e0;"><strong>Teléfono:</strong> ${user.telefono}</div>
+                            <div style="display:flex; justify-content:space-between; padding:8px 0; border-top:1px solid #e0e0e0;"><strong>Usuario:</strong> ${user.usuario}</div>
+                            <div style="display:flex; justify-content:space-between; padding:8px 0; border-top:1px solid #e0e0e0;"><strong>Tipo:</strong> Usuario</div>
+                        </div>
+                        <button class="accept-btn" style="margin-top:20px;" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+                        </button>
+                    </section>
+                `;
+            } else {
+                const recycler = currentRecycler || DB.recicladores.find(r => r.id === currentUser.id);
+                main.innerHTML = `
+                    <section class="section">
+                        <h2 class="section-title"><i class="fas fa-user"></i> Mi perfil</h2>
+                        <div style="text-align:center; margin-bottom:25px;">
+                            <div style="width:90px; height:90px; border-radius:50%; background:linear-gradient(135deg, var(--accent), #1976D2); color:white; display:flex; align-items:center; justify-content:center; font-size:2.5rem; margin:0 auto 15px; border:3px solid var(--gold);">♻️</div>
+                            <h3 style="font-size:1.5rem; margin-bottom:5px;">${recycler.nombre}</h3>
+                            <p style="color:var(--text-light);"><i class="fas fa-star" style="color:#FFC107;"></i> ${recycler.calificacion} (32 reseñas)</p>
+                        </div>
+                        <div style="background:#f8f9fa; padding:20px; border-radius:15px;">
+                            <div style="display:flex; justify-content:space-between; padding:8px 0;"><strong>DNI:</strong> ${recycler.dni}</div>
+                            <div style="display:flex; justify-content:space-between; padding:8px 0; border-top:1px solid #e0e0e0;"><strong>Teléfono:</strong> ${recycler.telefono}</div>
+                            <div style="display:flex; justify-content:space-between; padding:8px 0; border-top:1px solid #e0e0e0;"><strong>Usuario:</strong> ${recycler.usuario}</div>
+                            <div style="display:flex; justify-content:space-between; padding:8px 0; border-top:1px solid #e0e0e0;"><strong>Zona:</strong> ${recycler.zona}</div>
+                            <div style="display:flex; justify-content:space-between; padding:8px 0; border-top:1px solid #e0e0e0;"><strong>Materiales:</strong> ${recycler.materiales.join(', ')}</div>
+                        </div>
+                        <button class="accept-btn" style="margin-top:20px;" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+                        </button>
+                    </section>
+                `;
+            }
+        }
+
+        // ==================== FUNCIONES DE RECICLADOR ====================
+        window.acceptSolicitud = function(solicitudId) {
+            const recycler = currentRecycler || DB.recicladores.find(r => r.id === currentUser.id);
+            if (!recycler || !recycler.disponible) {
+                showToast('Activa tu estado "Disponible" primero', 'warning');
+                return;
+            }
+            
+            const solicitud = DB.solicitudes.find(s => s.id === solicitudId);
+            if (solicitud) {
+                solicitud.estado = "aceptado";
+                solicitud.reciclador_id = recycler.id;
+                solicitud.reciclador_nombre = recycler.nombre;
+                
+                showToast(`✅ Has aceptado el recojo`, 'success');
+                
+                // Notificar al usuario
+                showToast(`🔔 El reciclador ${recycler.nombre} aceptó tu solicitud`, 'info');
+                
+                updateUI();
+            }
+        };
+
+        // ==================== FUNCIONES COMUNES ====================
+        function getMaterialIcon(material) {
+            const icons = {
+                'Plástico': '🧴',
+                'Papel/Cartón': '📦',
+                'Vidrio': '🍾',
+                'Metales': '🔩',
+                'Electrónicos': '🔋',
+                'Orgánico': '🥬'
+            };
+            return icons[material] || '📦';
+        }
+
+        function getRecyclerPhone(recyclerId) {
+            const recycler = DB.recicladores.find(r => r.id === recyclerId);
+            return recycler ? recycler.telefono : '';
+        }
+
+        function getUserPhone(userId) {
+            const user = DB.usuarios.find(u => u.id === userId);
+            return user ? user.telefono : '';
+        }
+
+        function setActiveNav(activeItem) {
+            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+            activeItem.classList.add('active');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icons = {
+                success: 'fas fa-check-circle',
+                info: 'fas fa-info-circle',
+                warning: 'fas fa-exclamation-triangle'
+            };
+            
+            toast.innerHTML = `
+                <i class="${icons[type]} ${type}"></i>
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => toast.classList.add('show'), 10);
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function updateLocation() {
+            const locations = ["Ferreñafe, Lambayeque", "Chiclayo, Lambayeque", "Lambayeque, Lambayeque"];
+            let i = 0;
+            setInterval(() => {
+                i = (i + 1) % locations.length;
+                document.getElementById('current-location').textContent = locations[i];
+            }, 10000);
+        }
+
+        function logout() {
+            currentUser = null;
+            currentRecycler = null;
+            document.getElementById('dashboard-container').innerHTML = '';
+            document.getElementById('main-content').innerHTML = '';
+            openLoginModal();
+            showToast('Sesión cerrada', 'info');
+        }
+    </script>
+</body>
+</html>
